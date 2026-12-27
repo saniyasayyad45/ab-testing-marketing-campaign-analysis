@@ -2,13 +2,13 @@
 
 ## Project Overview
 
-This project applies statistical analysis techniques to a digital marketing performance question: how do Facebook Ads and Google AdWords compare across engagement, conversions, and advertising costs?
+This project analyses and compares the performance of two digital advertising platforms: Facebook Ads and Google AdWords.
 
-Using daily campaign data from 2019, the analysis evaluates differences between the two platforms through exploratory data analysis, statistical hypothesis testing, regression modelling, and time-series analysis.
+Using daily campaign data from 2019, the analysis explores differences in engagement, conversion performance, advertising costs, and trends over time.
 
-The project demonstrates how statistical methods can support marketing performance evaluation and data-driven campaign decisions.
+The project applies statistical hypothesis testing, regression analysis, and time-series techniques to evaluate campaign performance and identify insights that can support data-driven marketing decisions.
 
-**Methodology note:** The dataset contains observational daily platform-level data. It does not include randomized treatment and control groups. Therefore, this is a statistical comparison of marketing channels, not a randomized A/B experiment. The results should not be interpreted as causal lift.
+**Methodology note:** This is an observational comparison of advertising platforms, not a randomized A/B experiment. The dataset does not contain randomized treatment and control groups.
 
 ## Business Questions
 
@@ -28,24 +28,35 @@ The project demonstrates how statistical methods can support marketing performan
 
 The dataset contains daily advertising metrics, including views, clicks, conversions, and advertising costs.
 
+**Data source:** The original dataset attribution has not yet been verified. It is included here as a practice dataset for analytical purposes.
+
 ## Tools & Technologies
 
-Python | Pandas | NumPy | Matplotlib | Seaborn | SciPy | Statsmodels | Scikit-learn | Jupyter Notebook
+- Python
+- Pandas and NumPy
+- Matplotlib and Seaborn
+- SciPy
+- Statsmodels
+- Scikit-learn
+- Jupyter Notebook
 
 ## Project Workflow
 
 ### 1. Exploratory Data Analysis & Campaign Comparison
-- Inspected data structure and quality.
-- Compared daily performance across platforms.
+
+- Inspected dataset structure and data quality.
+- Compared daily performance across advertising platforms.
 - Calculated CTR, conversion rate, and cost per click (CPC).
-- Used a paired statistical test to evaluate differences in daily conversions.
+- Conducted a paired statistical comparison of daily conversions.
 
 ### 2. Regression Analysis
+
 - Built regression models to examine the relationship between clicks and conversions.
 - Compared click-only and multivariable models.
 - Used a chronological 80/20 train-test split to evaluate predictive performance.
 
 ### 3. Time-Series Analysis
+
 - Analysed daily and monthly conversion trends.
 - Calculated 30-day moving averages.
 - Examined weekly and weekday performance.
@@ -54,17 +65,28 @@ Python | Pandas | NumPy | Matplotlib | Seaborn | SciPy | Statsmodels | Scikit-le
 ## Key Findings
 
 - Facebook recorded a higher average daily conversion count than Google.
-- Facebook also showed higher average CTR and conversion rate.
-- Google recorded higher average daily views and clicks.
-- Facebook's average daily advertising cost was lower, while its average CPC was slightly lower.
-- Regression models showed a stronger R² for Facebook, although Google had slightly lower prediction errors in the test set.
-- Wednesday recorded the highest average daily conversions for both platforms in this dataset.
+- Facebook showed higher average CTR and conversion rate.
+- Google generated higher average daily views and clicks.
+- Facebook had a lower average daily advertising cost and slightly lower average CPC.
+
+## Campaign Performance Visualisations
+
+### Daily Conversion Trends
+
+![Daily Conversion Trends](outputs/figures/daily_conversion_trends.png)
+
+### Monthly Conversion Comparison
+
+![Monthly Conversion Comparison](outputs/figures/monthly_conversion_comparison.png)
 
 ## Statistical Hypothesis Testing
 
-A paired t-test was used to compare daily conversions across the two platforms.
+A paired t-test was used to evaluate the difference in daily conversions between Facebook Ads and Google AdWords.
 
-- **Mean daily conversion difference (Facebook − Google):** 5.76
+The analysis found a statistically significant difference in observed daily conversion averages, with Facebook recording approximately 5.76 more conversions per day.
+
+Test results:
+
 - **t-statistic:** 33.10
 - **p-value:** less than 0.001
 - **95% confidence interval:** 5.42 to 6.10
@@ -72,12 +94,33 @@ A paired t-test was used to compare daily conversions across the two platforms.
 
 A HAC-adjusted test was also conducted to account for potential autocorrelation in daily observations.
 
-The results indicate a statistically significant difference in observed daily conversion averages. Statistical significance does not establish that the advertising platform itself caused the difference.
+These results indicate a statistically significant difference in the observed data. They do not establish that the advertising platform caused the difference.
+
+## Business Recommendation
+
+Facebook demonstrated stronger observed conversion performance and lower average cost per click in this dataset.
+
+This suggests an opportunity to investigate Facebook as a potential area for increased investment. Any budget reallocation should be gradual and validated through a controlled experiment.
+
+Future campaign evaluation should monitor:
+
+- Cost per conversion
+- Conversion volume
+- Click-through rate
+- Return on ad spend (ROAS)
+
+## Limitations
+
+- The analysis uses observational data rather than randomized experiments.
+- Audience composition, targeting, and campaign budgets may differ between platforms.
+- Conversions are not equivalent to revenue or profit.
+- One year of data is insufficient to establish reliable annual seasonality.
+- Regression results describe predictive relationships, not causal effects.
 
 ## Repository Structure
 
 ```text
-marketing-campaign-ab-testing/
+ab-testing-marketing-campaign-analysis/
 │
 ├── data/
 │   └── marketing_campaign.csv
@@ -91,19 +134,42 @@ marketing-campaign-ab-testing/
 │   └── figures/
 │
 ├── .gitignore
+├── requirements.txt
 └── README.md
 ```
 
-## Limitations
+## How to Run
 
-- The analysis uses observational data rather than randomized experiments.
-- Audience composition, targeting, and campaign budgets may differ between platforms.
-- Conversions are not equivalent to revenue or profit.
-- One year of data is insufficient to establish reliable annual seasonality.
-- Regression results describe predictive relationships, not causal effects.
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/saniyasayyad45/ab-testing-marketing-campaign-analysis.git
+cd ab-testing-marketing-campaign-analysis
+```
+
+### 2. Create and activate a virtual environment
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the notebooks in order
+
+1. `01_eda_and_campaign_comparison.ipynb`
+2. `02_regression_analysis.ipynb`
+3. `03_time_series_analysis.ipynb`
+
+Open the notebooks using Jupyter Notebook or VS Code.
 
 ## Conclusion
 
-In this dataset, Facebook showed stronger observed conversion performance and engagement rates, while Google generated greater reach and click volume.
+This project demonstrates how statistical testing, regression modelling, and time-series analysis can be applied to marketing campaign performance evaluation.
 
-The analysis demonstrates how statistical testing and marketing analytics can help evaluate channel performance and support evidence-based marketing decisions.
+The findings highlight differences in reach, engagement, conversions, and advertising costs across Facebook Ads and Google AdWords, providing an analytical foundation for further campaign investigation and experimentation.
